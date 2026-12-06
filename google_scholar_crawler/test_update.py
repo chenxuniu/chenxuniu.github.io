@@ -400,18 +400,15 @@ class CitationUpdateTests(unittest.TestCase):
             with self.subTest(utc=utc):
                 self.assertEqual(self.updater.chicago_date(datetime.fromisoformat(utc)), expected)
 
-    def test_workflow_schedules_wednesday_afternoon_and_sunday_night_chicago(self):
+    def test_workflow_schedules_only_sunday_night_chicago(self):
         path = Path(__file__).resolve().parents[1] / ".github/workflows/google_scholar_crawler.yaml"
         workflow = yaml.load(path.read_text(), Loader=yaml.BaseLoader)
         self.assertEqual(workflow["on"]["schedule"],
-                         [{"cron": "0 13 * * 3", "timezone": "America/Chicago"},
-                          {"cron": "0 23 * * 0", "timezone": "America/Chicago"}])
+                         [{"cron": "0 23 * * 0", "timezone": "America/Chicago"}])
         self.assertIn("workflow_dispatch", workflow["on"])
 
-    def test_new_schedule_local_times_follow_chicago_daylight_saving(self):
+    def test_sunday_schedule_follows_chicago_daylight_saving(self):
         cases = [
-            ("2026-10-14T18:00:00+00:00", "2026-10-14", 2, 13),
-            ("2026-12-16T19:00:00+00:00", "2026-12-16", 2, 13),
             ("2026-10-19T04:00:00+00:00", "2026-10-18", 6, 23),
             ("2026-12-21T05:00:00+00:00", "2026-12-20", 6, 23),
         ]
