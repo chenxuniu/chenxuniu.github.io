@@ -1,8 +1,12 @@
 const assert = require('node:assert/strict');
 const { launchBrowser, openPage, runCheck } = require('./e2e-browser.cjs');
 
-// The homepage News list as it rendered before it moved to _data/news.yml.
 const EXPECTED_NEWS = [
+  {
+    logo: '/images/icons/conferences/sigmetrics-2027-acm.svg', logoClass: 'news-logo', datetime: '2026-12',
+    href: null, emphasized: true,
+    text: '2026.12 Our paper ECHO: Measurement-Driven CPU Frequency Control for Energy-Efficient HPC has been accepted at ACM SIGMETRICS 2027.',
+  },
   {
     logo: '/images/icons/conferences/neurips-2026.png', logoClass: 'news-logo', datetime: '2026-09',
     href: '/assets/pdf/neurips2026-one-over-w-law.pdf', emphasized: true,
@@ -41,18 +45,22 @@ runCheck(async () => {
         logo: node.querySelector('.news-logo img').getAttribute('src'),
         logoClass: node.querySelector('.news-logo').className,
         datetime: node.querySelector('time').getAttribute('datetime'),
-        href: link.getAttribute('href'),
-        emphasized: Boolean(link.querySelector('em')),
+        href: link?.getAttribute('href') ?? null,
+        emphasized: Boolean(node.querySelector('.news-entry em')),
         text: node.querySelector('.news-entry').textContent.replace(/\s+/g, ' ').trim(),
       };
     }));
     assert.deepEqual(items, EXPECTED_NEWS);
+    const latest = page.locator('.news-item').first();
+    assert.equal(await latest.locator('.news-entry strong').innerText(), 'ACM SIGMETRICS 2027');
+    const logo = latest.locator('.news-logo img');
+    await page.waitForFunction(img => img.complete && img.naturalWidth > 0, await logo.elementHandle());
     const external = await page.locator('.news-entry a').evaluateAll(links =>
       links.every(link => link.target === '_blank' && link.rel === 'noopener noreferrer'));
     assert.ok(external, 'News links open in a new tab without an opener');
     assert.equal(errors.length, 0, errors.join('\n'));
     await context.close();
-    console.log('Homepage News renders unchanged from data');
+    console.log('Homepage News renders the latest acceptance and preserves earlier entries');
   } finally {
     await browser.close();
   }
