@@ -3,6 +3,11 @@ const { launchBrowser, openPage, runCheck } = require('./e2e-browser.cjs');
 
 const EXPECTED_NEWS = [
   {
+    logo: '/images/icons/conferences/iclr-2027.svg', logoClass: 'news-logo', datetime: '2026-12',
+    href: null, emphasized: true,
+    text: '2026.12 Our paper Where Does a Hardware Change Act? Intent-Conditioned Modification Support Recovery in Evolving RTL Designs has been accepted at ICLR 2027.',
+  },
+  {
     logo: '/images/icons/conferences/sigmetrics-2027-acm.svg', logoClass: 'news-logo', datetime: '2026-12',
     href: null, emphasized: true,
     text: '2026.12 Our paper ECHO: Measurement-Driven CPU Frequency Control for Energy-Efficient HPC has been accepted at ACM SIGMETRICS 2027.',
@@ -52,7 +57,7 @@ runCheck(async () => {
     }));
     assert.deepEqual(items, EXPECTED_NEWS);
     const latest = page.locator('.news-item').first();
-    assert.equal(await latest.locator('.news-entry strong').innerText(), 'ACM SIGMETRICS 2027');
+    assert.equal(await latest.locator('.news-entry strong').innerText(), 'ICLR 2027');
     const logo = latest.locator('.news-logo img');
     await page.waitForFunction(img => img.complete && img.naturalWidth > 0, await logo.elementHandle());
     const external = await page.locator('.news-entry a').evaluateAll(links =>
