@@ -8,7 +8,7 @@ const EXPECTED_NEWS = [
     text: '2026.12 Our paper Where Does a Hardware Change Act? Intent-Conditioned Modification Support Recovery in Evolving RTL Designs has been accepted at ICLR 2027.',
   },
   {
-    logo: '/images/icons/conferences/sigmetrics-2027-acm.svg', logoClass: 'news-logo', datetime: '2026-12',
+    logo: '/images/icons/conferences/sigmetrics.jpg', logoClass: 'news-logo', datetime: '2026-12',
     href: null, emphasized: true,
     text: '2026.12 Our paper ECHO: Measurement-Driven CPU Frequency Control for Energy-Efficient HPC has been accepted at ACM SIGMETRICS 2027.',
   },

@@ -6,7 +6,7 @@
   after: "has been accepted at <strong>ICLR 2027</strong>."
 
 - date: "2026-12"
-  logo: "/images/icons/conferences/sigmetrics-2027-acm.svg"
+  logo: "/images/icons/conferences/sigmetrics.jpg"
   before: "Our paper <em>ECHO: Measurement-Driven CPU Frequency Control for Energy-Efficient HPC</em>"
   after: "has been accepted at <strong>ACM SIGMETRICS 2027</strong>."
 
