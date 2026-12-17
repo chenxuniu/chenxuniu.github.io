@@ -55,6 +55,7 @@ async function checkConferenceVersions(browser) {
   const micro = page.locator('.paper-box').filter({ hasText: 'MicroEvo:' });
   assert.equal(await law.getAttribute('data-themes'), 'energy-ai-hpc');
   assert.equal(await law.locator('.paper-title a').getAttribute('href'), pdf);
+  assert.match(await law.locator('.paper-citations').getAttribute('href'), /:4TOpqqG69KYC$/);
   assert.match(await law.locator('.paper-note').innerText(), /Camera-ready/);
   assert.equal(await micro.locator('.paper-title a').getAttribute('href'), 'https://arxiv.org/abs/2608.06183v2');
   for (const [paper, url, bibPattern] of [[law, pdf, /Chen, Huamin.*Niu, Chenxu/], [micro, microPdf, /2608\.06183v2/]]) {

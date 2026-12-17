@@ -65,6 +65,7 @@
 
 - title: "The 1/W Law: Context Length is the Dominant Energy Lever in LLM Inference Fleets."
   venue: "NeurIPS 2026"
+  scholar_id: "4TOpqqG69KYC"
   short_title: "The 1/W Law"
   themes: ["energy-ai-hpc"]
   year: 2026
