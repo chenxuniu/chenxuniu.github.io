@@ -63,6 +63,25 @@
     - label: "BibTeX"
       url: "/assets/bib/arxiv2026-tokenpowersandbox.bib"
 
+- title: "The 1/W Law: Context Length is the Dominant Energy Lever in LLM Inference Fleets."
+  venue: "NeurIPS 2026"
+  short_title: "The 1/W Law"
+  themes: ["energy-ai-hpc"]
+  year: 2026
+  cv_authors: "H. Chen, X. Liu, Y. Liu, J. Jiang, X. Liu, **C. Niu**, and B. He."
+  cv_venue: "40th Conference on Neural Information Processing Systems (NeurIPS '26)"
+  cv_note: "Accepted; proceedings version forthcoming."
+  image: "/images/neurips2026-one-over-w-law-figure1.png"
+  badge_class: "badge--above"
+  selected: false
+  note: "Camera-ready version; proceedings forthcoming."
+  authors: "Huamin Chen, Xunzhuo Liu, Yuhan Liu, Junchen Jiang, Xue Liu, **Chenxu Niu**, and Bowei He."
+  links:
+    - label: "PDF"
+      url: "/assets/pdf/neurips2026-one-over-w-law.pdf"
+    - label: "BibTeX"
+      url: "/assets/bib/neurips2026-one-over-w-law.bib"
+
 - title: "MicroEvo: Knowledge-Guided LLM Sampling for Efficient Microarchitecture Design Space Exploration."
   venue: "ICCAD 2026"
   scholar_id: "MXK_kJrjxJIC"
@@ -71,16 +90,16 @@
   year: 2026
   cv_authors: "J. Xiong, R. Li, **C. Niu**, G. Gao, C. Xing, Y. Zhang, X. Wan, J. Cui, C. Bai, Y. Hua, Y. Wang, M. Ling, X. Wang, and T. Xie."
   cv_venue: "IEEE/ACM International Conference on Computer-Aided Design (ICCAD '26)"
-  cv_note: "Accepted; arXiv v1, proceedings version forthcoming."
+  cv_note: "Accepted; arXiv v2, proceedings version forthcoming."
   image: "/images/microevo-figure5.png"
   selected: false
-  note: "arXiv preprint (v1); proceedings version forthcoming."
+  note: "arXiv preprint (v2); proceedings version forthcoming."
   authors: "Jia Xiong, Runkai Li, **Chenxu Niu**, Guangyuan Gao, Changwen Xing, Yifan Zhang, Xinlai Wan, Jieran Cui, Chen Bai, Yusheng Hua, Ying Wang, Ming Ling, Xi Wang, and Tao Xie."
   links:
-    - label: "PDF (arXiv v1)"
-      url: "/assets/pdf/iccad2026-microevo-arxiv-v1.pdf"
+    - label: "PDF (arXiv v2)"
+      url: "/assets/pdf/iccad2026-microevo-arxiv-v2.pdf"
     - label: "arXiv"
-      url: "https://arxiv.org/abs/2608.06183"
+      url: "https://arxiv.org/abs/2608.06183v2"
     - label: "Code"
       url: "https://github.com/GEAR-SEU/MicroEvo-ICCAD-26"
     - label: "BibTeX"

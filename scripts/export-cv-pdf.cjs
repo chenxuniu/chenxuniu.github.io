@@ -62,6 +62,13 @@ const server = http.createServer((request, response) => {
     if ((await page.locator('.cv-section').count()) < 5) {
       throw new Error('CV page is missing expected sections');
     }
+    // PDF annotations must point to the public site, not the export server.
+    await page.evaluate(() => {
+      const canonical = document.querySelector('link[rel="canonical"]').href;
+      for (const link of document.querySelectorAll('a[href^="/"]')) {
+        link.href = new URL(link.getAttribute('href'), canonical).href;
+      }
+    });
     await page.pdf({
       path: output,
       format: 'Letter',

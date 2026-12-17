@@ -104,7 +104,7 @@
           {% assign paper_theme = paper.themes | first %}
           {% assign paper_gpu = "-" %}
           {% for theme in site.data.research_themes %}{% if theme.id == paper_theme %}{% assign paper_gpu = forloop.index0 %}{% endif %}{% endfor %}
-          <tr data-terminal-process><td>{{ paper_gpu }}</td><td>{{ paper.year }}</td><td>{{ paper.short_title | default: paper.title | escape }}</td><td class="hpc-terminal__number">{{ scholar.counts[paper.scholar_id] | default: 0 }}</td></tr>
+          <tr data-terminal-process><td>{{ paper_gpu }}</td><td>{{ paper.year }}</td><td>{{ paper.short_title | default: paper.title | escape }}</td><td class="hpc-terminal__number">{{ scholar.counts[paper.scholar_id] | default: "N/A" }}</td></tr>
         {% endfor %}
       </tbody>
     </table>

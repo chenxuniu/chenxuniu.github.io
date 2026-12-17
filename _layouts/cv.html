@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Academic curriculum vitae of Chenxu Niu">
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
     <title>Curriculum Vitae | Chenxu Niu</title>
     <style>
       :root {
@@ -99,16 +100,18 @@
       @page { size: letter; margin: .52in .66in .5in; }
 
       @media print {
-        body { font-size: 10pt; line-height: 1.24; }
+        body { font-size: 10pt; line-height: 1.15; }
         .cv-toolbar { display: none !important; }
         .cv-document { max-width: none; margin: 0; padding: 0; }
         .cv-heading h1 { font-size: 18pt; }
         .cv-contact { font-size: 9pt; }
-        .cv-section { margin-top: .75rem; }
-        .cv-section h2 { margin-bottom: .25rem; font-size: 11pt; }
-        .cv-entry { margin-bottom: .42rem; }
-        .cv-pub-year { margin: .35rem 0 .08rem; }
-        .cv-publications li { margin-bottom: .22rem; }
+        .cv-section { margin-top: .45rem; }
+        .cv-section p { margin: .1rem 0; }
+        .cv-section h2 { margin-bottom: .15rem; font-size: 11pt; }
+        .cv-entry { margin-bottom: .3rem; }
+        .cv-section li { margin: 0; }
+        .cv-pub-year { margin: .25rem 0 .08rem; }
+        .cv-publications li { margin-bottom: .16rem; }
         section[aria-labelledby="cv-publications"] ol.cv-publications:not(:first-of-type) { break-inside: avoid; }
         .cv-section h2, .cv-pub-year, .cv-entry-heading { break-after: avoid; }
         .cv-entry, .cv-publications li { break-inside: avoid; }

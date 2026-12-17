@@ -10,7 +10,9 @@ redirect_from:
 
 <span class='anchor' id='about-me'></span>
 
-I am an AI-native Solutions Architect and HPC System Engineer at NVIDIA, where I have worked since January 2026. I received my Ph.D. in Computer Science from Texas Tech University. During my doctoral studies, I was a member of the [Data-Intensive Scalable Computing Laboratory (DISCL)](https://discl.cs.ttu.edu/doku.php?id=home), led by [Dr. Yong Chen](https://www.myweb.ttu.edu/yonchen/). I also collaborated with [Dr. Wei Zhang](https://tacc.utexas.edu/about/staff-directory/wei-zhang/) at the Texas Advanced Computing Center and [Dr. Suren Byna](https://sbyna.github.io/) at The Ohio State University. My research focuses on high-performance computing (HPC), energy-efficient computing frameworks, AI inference on HPC systems, and scientific data management.
+I am an AI-native Solutions Architect and HPC System Engineer at NVIDIA, where I have worked since January 2026. I study how to make AI inference and high-performance computing (HPC) systems more energy efficient. My research also covers LLM-aided hardware design, scientific data management, and security for AI agents on HPC systems.
+
+I received my Ph.D. in Computer Science from Texas Tech University. During my doctoral studies, I was a member of the [Data-Intensive Scalable Computing Laboratory (DISCL)](https://discl.cs.ttu.edu/doku.php?id=home), led by [Dr. Yong Chen](https://www.myweb.ttu.edu/yonchen/). I also collaborated with [Dr. Wei Zhang](https://tacc.utexas.edu/about/staff-directory/wei-zhang/) at the Texas Advanced Computing Center and [Dr. Suren Byna](https://sbyna.github.io/) at The Ohio State University.
 
 <span class='anchor' id='experience'></span>
 

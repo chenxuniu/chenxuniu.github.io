@@ -21,7 +21,7 @@ redirect_from:
 
   <section class="cv-section" aria-labelledby="cv-interests">
     <h2 id="cv-interests">Research Interests</h2>
-    <p>High-performance computing systems, energy-efficient computing, AI inference on HPC systems, and scientific data management.</p>
+    <p>Energy-efficient AI inference and high-performance computing, LLM-aided hardware design, scientific data management, and security for AI agents on HPC systems.</p>
   </section>
 
   <section class="cv-section" aria-labelledby="cv-education">
@@ -65,32 +65,21 @@ redirect_from:
 
   <section class="cv-section" aria-labelledby="cv-publications">
     <h2 id="cv-publications">Peer-Reviewed and Accepted Publications</h2>
-    {% assign publication_number = 1 %}
+    {% assign reviewed_papers = site.data.cv_accepted | compact %}
     {% for paper in site.data.publications %}
-      {% unless paper.venue contains 'arXiv' %}{% assign publication_number = publication_number | plus: 1 %}{% endunless %}
+      {% unless paper.venue contains 'arXiv' %}{% assign reviewed_papers = reviewed_papers | push: paper %}{% endunless %}
     {% endfor %}
-    <h3 class="cv-pub-year">2026</h3>
-    <ol class="cv-publications" reversed start="{{ publication_number }}">
-      <li>
-        H. Chen, X. Liu, Y. Liu, J. Jiang, X. Liu, <strong>C. Niu</strong>, and B. He.
-        <strong class="cv-pub-title">The 1/W Law: Context Length is the Dominant Energy Lever in LLM Inference Fleets</strong>.
-        <cite>Conference on Neural Information Processing Systems (NeurIPS '26)</cite>, 2026. Accepted; proceedings version forthcoming.
-      </li>
-      {% assign publication_number = publication_number | minus: 1 %}
-      {% assign current_year = 2026 %}
-      {% for paper in site.data.publications %}
-        {% unless paper.venue contains 'arXiv' %}
-          {% if paper.year != current_year %}
-            </ol>
-            <h3 class="cv-pub-year">{{ paper.year }}</h3>
-            <ol class="cv-publications" reversed start="{{ publication_number }}">
-            {% assign current_year = paper.year %}
-          {% endif %}
+    {% assign publication_number = reviewed_papers.size %}
+    {% assign publication_years = reviewed_papers | group_by: "year" %}
+    {% for year in publication_years %}
+      <h3 class="cv-pub-year">{{ year.name }}</h3>
+      <ol class="cv-publications" reversed start="{{ publication_number }}">
+        {% for paper in year.items %}
           {% include cv-publication.html paper=paper %}
-          {% assign publication_number = publication_number | minus: 1 %}
-        {% endunless %}
-      {% endfor %}
-    </ol>
+        {% endfor %}
+      </ol>
+      {% assign publication_number = publication_number | minus: year.items.size %}
+    {% endfor %}
   </section>
 
   <section class="cv-section" aria-labelledby="cv-preprints">

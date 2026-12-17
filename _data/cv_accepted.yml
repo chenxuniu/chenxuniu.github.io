@@ -1,0 +1,12 @@
+# CV only. Move each entry to publications.yml when its full listing is ready.
+- title: "Where Does a Hardware Change Act? Intent-Conditioned Modification Support Recovery in Evolving RTL Designs."
+  year: 2027
+  cv_authors: "C. Xing, J. Xiong, R. Li, H. Li, Y. Lu, **C. Niu**, L. Qi, X. Wang, and J. Yang."
+  cv_venue: "International Conference on Learning Representations (ICLR '27)"
+  cv_note: "Accepted."
+
+- title: "ECHO: Measurement-Driven CPU Frequency Control for Energy-Efficient HPC."
+  year: 2027
+  cv_authors: "T. Wang, J. Li, **C. Niu**, Y. Zhao, and Y. Chen."
+  cv_venue: "ACM SIGMETRICS International Conference on Measurement and Modeling of Computer Systems (SIGMETRICS '27)"
+  cv_note: "Accepted."

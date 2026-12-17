@@ -444,3 +444,9 @@ h1:before, .anchor:before {
     background-color: #00369f;
     font-size: .8em;
 }
+
+.badge--above {
+    position: static;
+    width: fit-content;
+    margin: 0 0 .3em -.5em;
+}

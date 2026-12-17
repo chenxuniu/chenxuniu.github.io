@@ -3,12 +3,12 @@ const { BASE_URL, VIEWPORTS, launchBrowser, openPage, settle, assertNoHorizontal
   require('./e2e-browser.cjs');
 
 const THEMES = [
-  { id: 'energy-ai-hpc', name: 'Energy-Efficient AI & HPC Systems', count: 5 },
+  { id: 'energy-ai-hpc', name: 'Energy-Efficient AI & HPC Systems', count: 6 },
   { id: 'llm-hardware-design', name: 'LLMs for Hardware Design', count: 3 },
   { id: 'scientific-data', name: 'Scientific Data Management', count: 4 },
   { id: 'security', name: 'Security', count: 1 },
 ];
-const TOTAL_PAPERS = 13;
+const TOTAL_PAPERS = 14;
 const ALL_PAPERS_LABEL = `All (${TOTAL_PAPERS})`;
 
 function visibleTitles(page) {
@@ -45,6 +45,44 @@ async function checkSecurityPreprint(browser) {
   assert.equal((await page.request.get(BASE_URL + bibUrl)).ok(), true);
   assert.deepEqual(errors, []);
   await context.close();
+}
+
+async function checkConferenceVersions(browser) {
+  const { context, page, errors } = await openPage(browser, '/publications/');
+  const pdf = '/assets/pdf/neurips2026-one-over-w-law.pdf';
+  const microPdf = '/assets/pdf/iccad2026-microevo-arxiv-v2.pdf';
+  const law = page.locator('.paper-box').filter({ hasText: 'The 1/W Law:' });
+  const micro = page.locator('.paper-box').filter({ hasText: 'MicroEvo:' });
+  assert.equal(await law.getAttribute('data-themes'), 'energy-ai-hpc');
+  assert.equal(await law.locator('.paper-title a').getAttribute('href'), pdf);
+  assert.match(await law.locator('.paper-note').innerText(), /Camera-ready/);
+  assert.equal(await micro.locator('.paper-title a').getAttribute('href'), 'https://arxiv.org/abs/2608.06183v2');
+  for (const [paper, url, bibPattern] of [[law, pdf, /Chen, Huamin.*Niu, Chenxu/], [micro, microPdf, /2608\.06183v2/]]) {
+    const link = paper.locator('.paper-links a').filter({ hasText: /^PDF/ });
+    assert.equal(await link.getAttribute('href'), url);
+    assert.equal((await page.request.get(BASE_URL + url)).ok(), true);
+    const bib = await paper.getByRole('link', { name: 'BibTeX' }).getAttribute('href');
+    assert.match(await (await page.request.get(BASE_URL + bib)).text(), bibPattern);
+    await paper.locator('img').scrollIntoViewIfNeeded();
+    await paper.locator('img').evaluate(img => img.decode());
+  }
+  await page.goto(BASE_URL + '/cv/');
+  const reviewed = page.locator('ol.cv-publications');
+  assert.deepEqual(await reviewed.evaluateAll(lists => lists.map(ol => ol.start)), [12, 10, 5, 3, 2, 1]);
+  assert.equal(await reviewed.locator('li').count(), 12);
+  assert.equal(await page.locator('.cv-pub-year').first().innerText(), '2027');
+  const accepted = reviewed.first().locator('li');
+  assert.equal(await accepted.count(), 2);
+  assert.match(await accepted.first().innerText(), /Where Does a Hardware Change Act\?.*ICLR '27\), 2027\. Accepted\.$/s);
+  assert.match(await accepted.last().innerText(), /ECHO: Measurement-Driven.*SIGMETRICS '27\), 2027\. Accepted\.$/s);
+  assert.equal(await accepted.locator('a').count(), 0);
+  assert.equal(await page.locator('.cv-pub-title', { hasText: 'The 1/W Law:' }).count(), 1);
+  const papers2026 = reviewed.nth(1).locator('li');
+  assert.equal(await papers2026.first().locator('a').first().getAttribute('href'), pdf);
+  assert.equal(await papers2026.nth(1).locator('a').first().getAttribute('href'), microPdf);
+  assert.deepEqual(errors, []);
+  await context.close();
+  console.log('Conference versions, assets and CV numbering passed');
 }
 
 async function checkFilters(browser) {
@@ -155,6 +193,7 @@ async function checkCopy(browser) {
 
   const home = await openPage(browser, '/');
   assert.equal(await home.page.getByRole('button', { name: /^Copy BibTeX:/ }).count(), 3);
+  assert.equal(await home.page.locator('.paper-title').filter({ hasText: /The 1\/W Law:|MicroEvo:/ }).count(), 0);
   assert.equal(await home.page.locator('.paper-title').filter({ hasText: 'The Token-Energy Law of LLM Decode' }).count(), 0);
   assert.equal(await home.page.locator('.paper-title').filter({ hasText: 'RTLocating:' }).count(), 0);
   assert.equal(await home.page.getByText('Attestation is All You Need', { exact: false }).count(), 0);
@@ -179,8 +218,8 @@ async function checkPaperWithoutThemes(browser) {
   });
   await page.goto(BASE_URL + '/publications/?theme=energy-ai-hpc', { waitUntil: 'domcontentloaded' });
   await page.locator('.paper-filters').waitFor({ state: 'visible' });
-  assert.equal((await visibleTitles(page)).length, 5, 'An unthemed paper is hidden while a theme is selected');
-  assert.equal(await page.getByRole('status').innerText(), `Showing 5 of ${TOTAL_PAPERS} publications`);
+  assert.equal((await visibleTitles(page)).length, 6, 'An unthemed paper is hidden while a theme is selected');
+  assert.equal(await page.getByRole('status').innerText(), `Showing 6 of ${TOTAL_PAPERS} publications`);
   await page.getByRole('button', { name: ALL_PAPERS_LABEL }).click();
   assert.equal((await visibleTitles(page)).length, TOTAL_PAPERS);
   assert.equal(errors.length, 0, errors.join('\n'));
@@ -271,6 +310,10 @@ async function checkLayout(browser) {
     const { context, page } = await openPage(browser, '/publications/?theme=energy-ai-hpc', { viewport });
     await assertNoHorizontalOverflow(page, `/publications/ at ${viewport.width}px`);
     await settle(page);
+    const law = page.locator('.paper-box').filter({ hasText: 'The 1/W Law:' });
+    const badge = await law.locator('.badge').boundingBox();
+    const figure = await law.locator('img').boundingBox();
+    assert.ok(badge.y + badge.height <= figure.y, 'NeurIPS badge clears the figure heading');
     await page.screenshot({ path: `/tmp/chenxu-publications-${viewport.width}.png`, fullPage: false });
     await context.close();
   }
@@ -281,6 +324,7 @@ runCheck(async () => {
   const browser = await launchBrowser();
   try {
     await checkSecurityPreprint(browser);
+    await checkConferenceVersions(browser);
     await checkFilters(browser);
     await checkCopy(browser);
     await checkPaperWithoutThemes(browser);
