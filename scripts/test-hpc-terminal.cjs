@@ -87,7 +87,7 @@ async function check() {
 
       await run('news');
       const news = log.locator('[data-terminal-news]');
-      assert.equal(await news.count(), 5);
+      assert.equal(await news.count(), 4);
       assert.match(await news.first().innerText(), /2026\.12.*Where Does a Hardware Change Act\?.*ICLR 2027/s);
 
       const snapshot = citationSnapshot();

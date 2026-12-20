@@ -22,21 +22,6 @@ const EXPECTED_NEWS = [
     href: 'https://arxiv.org/abs/2608.06183', emphasized: false,
     text: '2026.08 An arXiv preprint of our paper MicroEvo: Knowledge-Guided LLM Sampling for Efficient Microarchitecture Design Space Exploration. is now available. The paper has been accepted for presentation at ICCAD 2026; the proceedings version is forthcoming.',
   },
-  {
-    logo: '/images/icons/conferences/pearc-2026.jpg', logoClass: 'news-logo news-logo--pearc', datetime: '2026-07',
-    href: 'https://doi.org/10.1145/3785462.3815795', emphasized: false,
-    text: '2026.07 Our paper Power-Centric Observability for HPC Systems: Design, Deployment, and Evaluation on REPACSS. has been published in the Proceedings of PEARC 2026.',
-  },
-  {
-    logo: '/images/icons/conferences/aaai-2026.png', logoClass: 'news-logo news-logo--aaai', datetime: '2026-04',
-    href: '/assets/pdf/aaai2026-tokenpowerbench.pdf', emphasized: false,
-    text: '2026.04 Our paper TokenPowerBench: Benchmarking the Power Consumption of LLM Inference. has been published in the Proceedings of AAAI 2026 (acceptance rate: 17.6%).',
-  },
-  {
-    logo: '/images/icons/conferences/aaai-2026.png', logoClass: 'news-logo news-logo--aaai', datetime: '2026-04',
-    href: '/assets/pdf/aaai2026-fixme.pdf', emphasized: false,
-    text: '2026.04 Our paper FIXME: Towards End-to-End Benchmarking of LLM-Aided Design Verification. has been published in the Proceedings of AAAI 2026 (acceptance rate: 17.6%).',
-  },
 ];
 
 runCheck(async () => {

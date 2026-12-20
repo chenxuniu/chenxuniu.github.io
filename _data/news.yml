@@ -27,30 +27,3 @@
     text: "MicroEvo: Knowledge-Guided LLM Sampling for Efficient Microarchitecture Design Space Exploration."
     url: "https://arxiv.org/abs/2608.06183"
   after: "is now available. The paper has been accepted for presentation at <strong>ICCAD 2026</strong>; the proceedings version is forthcoming."
-
-- date: "2026-07"
-  logo: "/images/icons/conferences/pearc-2026.jpg"
-  logo_class: "news-logo--pearc"
-  before: "Our paper"
-  link:
-    text: "Power-Centric Observability for HPC Systems: Design, Deployment, and Evaluation on REPACSS."
-    url: "https://doi.org/10.1145/3785462.3815795"
-  after: "has been published in the Proceedings of <strong>PEARC 2026</strong>."
-
-- date: "2026-04"
-  logo: "/images/icons/conferences/aaai-2026.png"
-  logo_class: "news-logo--aaai"
-  before: "Our paper"
-  link:
-    text: "TokenPowerBench: Benchmarking the Power Consumption of LLM Inference."
-    url: "/assets/pdf/aaai2026-tokenpowerbench.pdf"
-  after: "has been published in the Proceedings of <strong>AAAI 2026</strong> (acceptance rate: 17.6%)."
-
-- date: "2026-04"
-  logo: "/images/icons/conferences/aaai-2026.png"
-  logo_class: "news-logo--aaai"
-  before: "Our paper"
-  link:
-    text: "FIXME: Towards End-to-End Benchmarking of LLM-Aided Design Verification."
-    url: "/assets/pdf/aaai2026-fixme.pdf"
-  after: "has been published in the Proceedings of <strong>AAAI 2026</strong> (acceptance rate: 17.6%)."
