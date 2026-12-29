@@ -2,15 +2,18 @@
 main:
   - title: "About Me"
     url: "/#about-me"
+    mobile_primary: true
 
   - title: "News"
     url: "/#-news"
 
   - title: "Research"
     url: "/research/"
+    mobile_primary: true
 
   - title: "Publications"
     url: "/publications/"
+    mobile_primary: true
 
   - title: "Projects"
     url: "/projects/"
@@ -20,6 +23,7 @@ main:
 
   - title: "CV"
     url: "/cv/"
+    mobile_primary: true
 
 # - title: "Internships"
 #   url: "/#-internships"

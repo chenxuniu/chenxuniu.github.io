@@ -449,8 +449,35 @@ class CitationUpdateTests(unittest.TestCase):
         return session
 
     def fetch_serpapi(self, session):
-        return self.updater.fetch_serpapi_counts(PROFILE, {"first", "second"}, session,
-                                                api_key="test-secret")
+        counts, _ = self.updater.fetch_serpapi_snapshot(PROFILE, {"first", "second"}, session,
+                                                        api_key="test-secret")
+        return counts
+
+    def test_serpapi_saves_all_time_indices_from_the_same_author_request(self):
+        data = self.serpapi_data([("first", 53), ("second", 3)])
+        data["cited_by"] = {"table": [
+            {"citations": {"all": 211}},
+            {"i10_index": {"all": 4, "since_2021": 3}},
+            {"h_index": {"all": 6, "since_2021": 5}},
+        ]}
+        session = self.serpapi_session(data)
+        with patch.dict(self.updater.os.environ, {"SERPAPI_KEY": "test-secret"}), \
+                patch.object(self.updater.requests, "Session") as factory:
+            factory.return_value.__enter__.return_value = session
+            self.updater.update_snapshot(self.snapshot, self.publications, checked_on="2026-10-02")
+        snapshot = yaml.safe_load(self.snapshot.read_text())
+        self.assertEqual((snapshot["h_index"], snapshot["i10_index"]), (6, 4))
+        self.assertEqual(session.get.call_count, 1)
+
+        self.update(self.session(page([("first", "54"), ("second", "4")])))
+        manual = yaml.safe_load(self.snapshot.read_text())
+        self.assertNotIn("h_index", manual)
+        self.assertNotIn("i10_index", manual)
+
+    def test_incomplete_indices_use_the_publication_list_fallback(self):
+        for value in (None, True, -1, "6"):
+            data = {"cited_by": {"table": [{"h_index": {"all": value}}, {"i10_index": {"all": 4}}]}}
+            self.assertEqual(self.updater.serpapi_indices(data), {})
 
     def test_serpapi_matches_ids_in_one_request_and_accepts_real_zero(self):
         session = self.serpapi_session(self.serpapi_data([("second", 0), ("extra", 99), ("first", 53)]))
@@ -571,7 +598,7 @@ class CitationUpdateTests(unittest.TestCase):
         session = Mock()
         with patch.dict(self.updater.os.environ, {}, clear=True):
             with self.assertRaisesRegex(ValueError, "SERPAPI_KEY"):
-                self.updater.fetch_serpapi_counts(PROFILE, {"first", "second"}, session)
+                self.updater.fetch_serpapi_snapshot(PROFILE, {"first", "second"}, session)
         session.get.assert_not_called()
 
     def test_serpapi_dry_run_preserves_original_snapshot(self):

@@ -1,0 +1,28 @@
+{% assign scholar = site.data.google_scholar_citations %}
+{% assign citation_total = 0 %}
+{% assign citation_values = "" | split: "" %}
+{% for paper in include.papers %}
+  {% assign count = scholar.counts[paper.scholar_id] %}
+  {% if count != nil %}
+    {% assign citation_total = citation_total | plus: count %}
+    {% assign citation_values = citation_values | push: count %}
+  {% endif %}
+{% endfor %}
+{% comment %}Manual snapshots may only contain individual paper counts.{% endcomment %}
+{% assign h_index = scholar.h_index %}
+{% assign i10_index = scholar.i10_index %}
+{% unless h_index and i10_index %}
+  {% assign h_index = 0 %}
+  {% assign i10_index = 0 %}
+  {% assign ranked = citation_values | sort | reverse %}
+  {% for count in ranked %}
+    {% if count >= forloop.index %}{% assign h_index = forloop.index %}{% endif %}
+    {% if count >= 10 %}{% assign i10_index = i10_index | plus: 1 %}{% endif %}
+  {% endfor %}
+{% endunless %}
+<div class="publication-stats" role="group" aria-label="Overall publication statistics">
+  <span><strong>{{ include.papers.size }}</strong> Publications</span>
+  <span><strong>{{ citation_total }}</strong> Citations</span>
+  <span><strong>{{ h_index }}</strong> h-index</span>
+  <span><strong>{{ i10_index }}</strong> i10-index</span>
+</div>

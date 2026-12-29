@@ -18,9 +18,36 @@ async function checkNavigation(browser) {
   assert.equal(labels[research + 1].trim(), 'Publications', 'Research comes right before Publications');
   const href = await page.locator('.greedy-nav .visible-links a', { hasText: 'Research' }).getAttribute('href');
   assert.equal(href, '/research/');
+  assert.deepEqual(labels.map(label => label.trim()),
+    ['Homepage', 'About Me', 'News', 'Research', 'Publications', 'Projects', 'Service', 'CV']);
+
+  const mobile = page.locator('.mobile-nav');
+  const toggle = mobile.locator('summary');
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 844 });
+    assert.deepEqual(await mobile.locator(':scope > a').allInnerTexts(),
+      ['About Me', 'Research', 'Publications', 'CV']);
+    assert.equal(await mobile.getByRole('link', { name: 'CV' }).getAttribute('href'), '/cv/');
+    assert.equal(await page.locator('.greedy-nav').isVisible(), false);
+    const rows = await page.locator('.author__urls_sm a').evaluateAll(links =>
+      links.map(link => link.getBoundingClientRect().top));
+    assert.equal(rows.length, 7);
+    assert.equal(new Set(rows).size, 1, 'All seven social links stay on one line');
+    await toggle.click();
+    assert.deepEqual(await mobile.locator('details a').allInnerTexts(), ['News', 'Projects', 'Service']);
+    await assertNoHorizontalOverflow(page, `Mobile menu at ${width}px`);
+    await page.keyboard.press('Escape');
+    assert.equal(await mobile.locator('ul').isVisible(), false);
+  }
+  await toggle.click();
+  await mobile.getByRole('link', { name: 'News' }).click();
+  assert.equal(await mobile.locator('ul').isVisible(), false);
+  await mobile.getByRole('link', { name: 'CV' }).click();
+  await page.waitForURL('**/cv/');
+  assert.equal(await page.getByRole('link', { name: 'Download CV' }).isVisible(), true);
   assert.equal(errors.length, 0, errors.join('\n'));
   await context.close();
-  console.log('Navigation links to the research page');
+  console.log('Desktop navigation, compact menu, social links and direct CV access passed');
 }
 
 async function checkThemes(browser) {

@@ -5,6 +5,32 @@
 $paper-accent: #254b7e;
 $paper-accent-dark: #17375c;
 
+.publication-stats {
+    display: flex;
+    align-items: baseline;
+    margin: 1em 0;
+    color: #505961;
+    font-size: .9em;
+    font-variant-numeric: tabular-nums;
+
+    span { white-space: nowrap; }
+    strong { color: $paper-accent-dark; font-size: 1.14em; }
+
+    span + span::before {
+        content: "\00b7";
+        margin: 0 .85em;
+        color: #8492a0;
+    }
+
+    @include breakpoint(max-width $small) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: .25em;
+
+        span + span::before { display: none; }
+    }
+}
+
 .paper-box[hidden],
 .paper-filters[hidden],
 .paper-filters__status[hidden],

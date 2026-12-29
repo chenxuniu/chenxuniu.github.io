@@ -55,6 +55,9 @@ async function checkConferenceVersions(browser) {
   const micro = page.locator('.paper-box').filter({ hasText: 'MicroEvo:' });
   assert.equal(await law.getAttribute('data-themes'), 'energy-ai-hpc');
   assert.equal(await law.locator('.paper-title a').getAttribute('href'), pdf);
+  assert.deepEqual(await law.locator('.paper-links a').allInnerTexts(), ['PDF', 'Code', 'BibTeX']);
+  assert.equal(await law.getByRole('link', { name: 'Code', exact: true }).getAttribute('href'),
+    'https://github.com/BokwaiHo/gpu-fleet-sim');
   assert.match(await law.locator('.paper-citations').getAttribute('href'), /:4TOpqqG69KYC$/);
   assert.match(await law.locator('.paper-note').innerText(), /Camera-ready/);
   assert.equal(await micro.locator('.paper-title a').getAttribute('href'), 'https://arxiv.org/abs/2608.06183v2');
@@ -80,6 +83,8 @@ async function checkConferenceVersions(browser) {
   assert.equal(await page.locator('.cv-pub-title', { hasText: 'The 1/W Law:' }).count(), 1);
   const papers2026 = reviewed.nth(1).locator('li');
   assert.equal(await papers2026.first().locator('a').first().getAttribute('href'), pdf);
+  assert.equal(await papers2026.first().getByRole('link', { name: 'Code' }).getAttribute('href'),
+    'https://github.com/BokwaiHo/gpu-fleet-sim');
   assert.equal(await papers2026.nth(1).locator('a').first().getAttribute('href'), microPdf);
   assert.deepEqual(errors, []);
   await context.close();
@@ -95,6 +100,14 @@ async function checkFilters(browser) {
   assert.equal(await all.getAttribute('aria-pressed'), 'true');
   assert.equal((await visibleTitles(page)).length, TOTAL_PAPERS);
   await assertCitationOrder(page);
+  const stats = page.getByRole('group', { name: 'Overall publication statistics' });
+  const summary = await stats.locator('span').allInnerTexts();
+  const counts = (await page.locator('.paper-citations strong').allInnerTexts()).map(Number);
+  assert.deepEqual(summary.slice(0, 2), [
+    `${TOTAL_PAPERS} Publications`, `${counts.reduce((sum, n) => sum + n, 0)} Citations`,
+  ]);
+  assert.match(summary[2], /^\d+ h-index$/);
+  assert.match(summary[3], /^\d+ i10-index$/);
   const titleLinks = page.locator('.paper-title a');
   assert.equal(await titleLinks.filter({ hasText: 'TokenPowerBench' }).getAttribute('href'),
     'https://doi.org/10.1609/aaai.v40i38.40535', 'Titles link to the DOI first');
@@ -137,6 +150,7 @@ async function checkFilters(browser) {
     assert.equal(await button.getAttribute('aria-pressed'), 'true');
     assert.equal(await all.getAttribute('aria-pressed'), 'false');
     assert.equal((await visibleTitles(page)).length, theme.count, theme.name);
+    assert.deepEqual(await stats.locator('span').allInnerTexts(), summary);
     await assertCitationOrder(page);
     assert.equal(new URL(page.url()).searchParams.get('theme'), theme.id);
     assert.equal(await status.innerText(), `Showing ${theme.count} of ${TOTAL_PAPERS} publications`);
@@ -193,8 +207,15 @@ async function checkCopy(browser) {
   await context.close();
 
   const home = await openPage(browser, '/');
-  assert.equal(await home.page.getByRole('button', { name: /^Copy BibTeX:/ }).count(), 3);
-  assert.equal(await home.page.locator('.paper-title').filter({ hasText: /The 1\/W Law:|MicroEvo:/ }).count(), 0);
+  assert.equal(await home.page.getByRole('button', { name: /^Copy BibTeX:/ }).count(), 5);
+  const selectedLaw = home.page.locator('.paper-box', { hasText: 'The 1/W Law:' });
+  assert.equal(await selectedLaw.getByRole('link', { name: 'Code' }).getAttribute('href'),
+    'https://github.com/BokwaiHo/gpu-fleet-sim');
+  assert.equal(await home.page.locator('.publication-stats').count(), 0);
+  const selectedMicro = home.page.locator('.paper-box', { hasText: 'MicroEvo:' });
+  assert.equal(await selectedMicro.locator('.badge').innerText(), 'ICCAD 2026');
+  assert.equal(await selectedMicro.locator('.paper-title a').getAttribute('href'),
+    'https://arxiv.org/abs/2608.06183v2');
   assert.equal(await home.page.locator('.paper-title').filter({ hasText: 'The Token-Energy Law of LLM Decode' }).count(), 0);
   assert.equal(await home.page.locator('.paper-title').filter({ hasText: 'RTLocating:' }).count(), 0);
   assert.equal(await home.page.getByText('Attestation is All You Need', { exact: false }).count(), 0);
@@ -300,6 +321,7 @@ async function checkWithoutJavaScript(browser) {
   assert.equal(await page.locator('.paper-box:visible').count(), TOTAL_PAPERS);
   await assertCitationOrder(page);
   assert.equal(await page.locator('.paper-filters').isVisible(), false);
+  assert.equal(await page.locator('.publication-stats strong').count(), 4);
   assert.equal(await page.locator('.paper-copy-bib:visible').count(), 0);
   assert.equal(await page.locator('.paper-links a', { hasText: 'BibTeX' }).count(), TOTAL_PAPERS);
   await context.close();

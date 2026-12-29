@@ -68,7 +68,25 @@ def _serpapi_page(session, profile_id, start, api_key):
         time.sleep(delay)
 
 
-def fetch_serpapi_counts(profile_id, tracked_ids, session, *, api_key=None):
+def serpapi_indices(data):
+    """Read the all-time indices, never the rolling five-year columns."""
+    cited_by = data.get("cited_by")
+    table = cited_by.get("table") if isinstance(cited_by, dict) else None
+    if not isinstance(table, list):
+        return {}
+    indices = {}
+    for row in table:
+        if not isinstance(row, dict):
+            continue
+        for key in ("h_index", "i10_index"):
+            metric = row.get(key)
+            value = metric.get("all") if isinstance(metric, dict) else None
+            if type(value) is int and value >= 0:
+                indices[key] = value
+    return indices if len(indices) == 2 else {}
+
+
+def fetch_serpapi_snapshot(profile_id, tracked_ids, session, *, api_key=None):
     api_key = (api_key or os.environ.get("SERPAPI_KEY") or os.environ.get("SERPAPI") or "").strip()
     if not api_key:
         raise ValueError("Set SERPAPI_KEY (or SERPAPI) before using the SerpApi provider.")
@@ -86,6 +104,8 @@ def fetch_serpapi_counts(profile_id, tracked_ids, session, *, api_key=None):
                 or parameters.get("engine") != "google_scholar_author"
                 or not isinstance(articles, list) or not articles):
             raise ValueError("SerpApi returned an unexpected author or incomplete publication list.")
+        if start == 0:
+            indices = serpapi_indices(data)
         for article in articles:
             if not isinstance(article, dict):
                 raise ValueError("SerpApi returned an invalid publication.")
@@ -109,7 +129,7 @@ def fetch_serpapi_counts(profile_id, tracked_ids, session, *, api_key=None):
             found[paper_id] = count
         logging.getLogger(__name__).info("SerpApi returned %d articles (total=%d)", len(articles), len(found))
         if tracked_ids <= found.keys():
-            return {key: found[key] for key in sorted(tracked_ids)}
+            return {key: found[key] for key in sorted(tracked_ids)}, indices
         pagination = data.get("serpapi_pagination")
         if not isinstance(pagination, dict) or not pagination.get("next"):
             break
@@ -255,11 +275,12 @@ def update_snapshot(snapshot_path, publications_path, *, session=None, checked_o
     checked_on = checked_on or chicago_date()
     if date.fromisoformat(checked_on) < date.fromisoformat(str(snapshot["checked_on"])):
         raise ValueError("This update is older than the saved snapshot.")
+    indices = {}
     if session is not None:
         counts = fetch_counts(profile_id, tracked_ids, session)
     elif provider == "serpapi":
         with requests.Session() as client:
-            counts = fetch_serpapi_counts(profile_id, tracked_ids, client)
+            counts, indices = fetch_serpapi_snapshot(profile_id, tracked_ids, client)
     elif provider == "requests":
         with requests.Session() as client:
             counts = fetch_counts(profile_id, tracked_ids, client)
@@ -280,7 +301,9 @@ def update_snapshot(snapshot_path, publications_path, *, session=None, checked_o
         raise ValueError("A previously positive count became zero; manual verification required.")
     if snapshot_path.read_text(encoding="utf-8") != original:
         raise ValueError("The snapshot changed during fetching; keeping the newer edit.")
-    updated = dict(snapshot)
+    # Do not carry stale profile indices into a counts-only snapshot.
+    updated = {k: v for k, v in snapshot.items() if k not in ("h_index", "i10_index")}
+    updated.update(indices)
     updated["counts"] = counts
     updated["checked_on"] = checked_on
     print(f"Validated {len(counts)} papers; checked {updated['checked_on']}.")

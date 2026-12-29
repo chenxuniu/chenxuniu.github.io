@@ -314,9 +314,8 @@
 
 .author__urls_sm {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: .35em .7em;
+  max-width: 21rem;
   padding: 0;
   font-size: 1.45em;
 
@@ -324,8 +323,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 1.4em;
-    height: 1.4em;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 1.85em;
     color: inherit;
     text-decoration: none;
 

@@ -2,7 +2,7 @@
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
       <nav id="site-nav" class="greedy-nav">
-        <button><div class="navicon"></div></button>
+        <button class="hidden" type="button" aria-label="More navigation"><div class="navicon"></div></button>
         <ul class="visible-links">
           <li class="masthead__menu-item masthead__menu-item--lg masthead__menu-home-item"><a href="{{ '/' | relative_url }}#about-me">Homepage</a></li>
           {% for link in site.data.navigation.main %}
@@ -12,5 +12,18 @@
         <ul class="hidden-links hidden"></ul>
       </nav>
     </div>
+    <nav class="mobile-nav" aria-label="Main navigation">
+      {% for link in site.data.navigation.main %}
+        {% if link.mobile_primary %}<a href="{{ link.url | relative_url }}">{{ link.title }}</a>{% endif %}
+      {% endfor %}
+      <details>
+        <summary aria-label="More navigation"><i class="fas fa-bars" aria-hidden="true"></i></summary>
+        <ul>
+          {% for link in site.data.navigation.main %}
+            {% unless link.mobile_primary %}<li><a href="{{ link.url | relative_url }}">{{ link.title }}</a></li>{% endunless %}
+          {% endfor %}
+        </ul>
+      </details>
+    </nav>
   </div>
 </div>
